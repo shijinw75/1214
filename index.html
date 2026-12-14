@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>培養數位資訊檢索與利用素養｜圖書館讀者實用學習指南</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-ledge: #091526;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --secondary-ledge: #858686;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic tokens (WCAG AA on white & #f3f2f1) */
+      --positive: #00703c;
+      --warning: #9e4304;
+      --focus-yellow: #ffdd00;
+      --focus: var(--focus-yellow);
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts (Noto Sans TC first for zh-TW) */
+      --font-headline: 'Noto Sans TC', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'Public Sans', sans-serif;
+
+      /* Shape (Square corners throughout) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-positive: 5px solid var(--positive);
+      --inset-rule-warning: 5px solid var(--warning);
+      --button-ground: 0 2px 0 var(--primary-ledge);
+      --button-ground-secondary: 0 2px 0 var(--secondary-ledge);
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+      max-width: 72ch;
+    }
+
+    /* Handbook top index bar */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.02em;
+      color: var(--on-surface);
+    }
+    .index-header__code {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      letter-spacing: -0.01em;
+      margin-top: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-md);
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin-bottom: var(--space-lg);
+      max-width: 62ch;
+    }
+    .caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .status-tag {
+      display: inline-block;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      letter-spacing: 0.02em;
+    }
+    .status-tag--positive {
+      background-color: var(--surface-container-low);
+      color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .status-tag--warning {
+      background-color: var(--surface-container-low);
+      color: var(--warning);
+      border-left: 4px solid var(--warning);
+    }
+    .status-tag--error {
+      background-color: var(--surface-container-low);
+      color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Links */
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-thickness var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    a:visited {
+      color: var(--secondary);
+    }
+    a:focus-visible {
+      outline: none;
+      background-color: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Section header with step badge */
+    .section-block {
+      padding-top: var(--space-xl);
+      border-top: 2px solid var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 var(--space-xs);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Inset callouts */
+    .inset {
+      border-left: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-sm) 0;
+    }
+    .inset--error {
+      border-left: var(--inset-rule-error);
+    }
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+    }
+    .inset--warning {
+      border-left: var(--inset-rule-warning);
+    }
+    .inset--white {
+      background-color: var(--background);
+    }
+
+    /* Key figures row */
+    .key-figures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-sm) 0;
+    }
+    .key-figure {
+      border-left: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .key-figure__label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .key-figure__value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .key-figure__desc {
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    /* Buttons (Handbook grounded ledge) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.25;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.6875rem var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      box-shadow: var(--button-ground);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover {
+      background-color: var(--tertiary);
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button--secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Choice buttons / interactive pills (square Handbook toggles) */
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .choice-btn[aria-pressed="true"],
+    .choice-btn.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 6px solid var(--primary);
+    }
+
+    /* Focus rings (Handbook loud yellow) */
+    .button:focus-visible,
+    .choice-btn:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Inputs & Labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .text-input,
+    .select-input,
+    .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      line-height: 1.4;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .textarea-input {
+      min-height: 92px;
+      resize: vertical;
+    }
+    .control-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .input-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .input-action-row .field-group {
+      flex: 1 1 260px;
+    }
+
+    /* Tables (Handbook hairline rows, no vertical rules) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      text-align: left;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+      vertical-align: bottom;
+    }
+    td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Summary lists */
+    .summary-list {
+      border-top: 1px solid var(--outline-variant);
+      margin: var(--space-sm) 0;
+    }
+    .summary-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr);
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .summary-row__key {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .summary-row__val {
+      color: var(--on-surface);
+    }
+
+    /* Interactive workbench container */
+    .workbench {
+      background-color: var(--surface-container-low);
+      border-top: 4px solid var(--primary);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .workbench__header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .workbench__panel {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Simulated Google interface schematic */
+    .browser-mock {
+      border: 2px solid var(--outline);
+      background-color: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .browser-mock__bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .hotspot-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+    }
+    .hotspot-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .hotspot-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .hotspot-btn[aria-pressed="true"] .step-badge {
+      background-color: var(--background);
+      color: var(--primary);
+    }
+    .browser-mock__canvas {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .mock-searchbox {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border: 2px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+    }
+
+    /* Comparison bar chart (Handbook flat square bars) */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+    }
+    .bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .bar-item__meta {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .bar-track {
+      width: 100%;
+      height: 22px;
+      background-color: var(--surface-container);
+      border-left: 2px solid var(--on-surface);
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      background-color: var(--data-context);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill--focal {
+      background-color: var(--data-1);
+    }
+    .bar-fill--warn {
+      background-color: var(--data-2);
+    }
+
+    /* Search result simulation list */
+    .result-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .result-item {
+      border-left: 4px solid var(--outline-variant);
+      padding-left: var(--space-md);
+    }
+    .result-item--match {
+      border-left-color: var(--tertiary);
+    }
+    .result-item--caution {
+      border-left-color: var(--data-2);
+    }
+    .result-item__domain {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .result-item__title {
+      font-weight: 700;
+      color: var(--tertiary);
+      margin: var(--space-xs) 0;
+    }
+
+    /* Reverse image search specimen display */
+    .specimen-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .specimen-frame {
+      border: 2px solid var(--outline);
+      background-color: var(--background);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .specimen-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Checklist items */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+    }
+    .check-item:hover {
+      background-color: var(--surface-container-low);
+    }
+    .check-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin: 2px 0 0 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item.is-checked {
+      border-left: 5px solid var(--positive);
+      background-color: var(--surface-container-low);
+    }
+
+    /* Sidebar (supplementary quick index & progress summary on desktop) */
+    aside.side-rail {
+      border-top: var(--top-index-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      font-size: 0.9375rem;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .toc-num {
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      min-width: 22px;
+    }
+
+    /* Details / progressive disclosure */
+    details.handbook-details {
+      border-left: 4px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+    }
+    details.handbook-details[open] {
+      border-left-color: var(--primary);
+      background-color: var(--surface-container-low);
+    }
+    details.handbook-details summary {
+      font-weight: 700;
+      color: var(--tertiary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+    details.handbook-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.handbook-details summary::before {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-right: var(--space-sm);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    details.handbook-details[open] summary::before {
+      content: '−';
+    }
+    details.handbook-details summary:focus-visible {
+      outline: var(--focus-ring);
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Progress bar (square, flat) */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline);
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Inline icon alignment */
+    .ui-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      stroke: currentColor;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+      aside.side-rail {
+        display: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      aside.side-rail {
+        display: none;
+      }
+      body {
+        padding: var(--space-xs);
+      }
+      .summary-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .specimen-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <main class="main-column">
+      <!-- HEADER / INTRO -->
+      <header>
+        <div class="index-header">
+          <span class="index-header__code">HANDBOOK · 數位資訊檢索與利用素養</span>
+          <span>圖書館讀者與一般民眾學習指南</span>
+        </div>
+        <h1>培養數位資訊檢索與利用素養</h1>
+        <p class="lede">
+          在資訊爆炸的網路時代，找得到資料只是起點；<strong>找得精準、篩得出最新與合法可用資源、看懂圖片線索，並具備查證真偽與標註來源的習慣</strong>，才是每一位圖書館讀者與現代公民的核心能力。
+        </p>
+
+        <div class="inset">
+          <p>
+            <strong>為什麼圖書館資源與網路搜尋引擎要搭配使用？</strong><br>
+            圖書館除了紙本圖書、期刊與報紙，更設有數位閱讀區（提供電腦、平板等載具）、主題書展區、新書區，以及電子書、電子報紙、專業資料庫與 AR／VR 擴增實境教材。網路搜尋引擎適合快速探索線索與最新動態，而圖書館的分類館藏與預行編目資料庫（如國家圖書館 ISBN／CIP 與全國圖書書目資訊網 NBINet），則是交叉查證資訊正確性的堅實後盾。
+          </p>
+        </div>
+
+        <!-- Quick overview metrics -->
+        <div class="key-figures">
+          <div class="key-figure">
+            <span class="key-figure__label">核心技巧 01</span>
+            <span class="key-figure__value">多詞空格</span>
+            <span class="key-figure__desc">用「淡水 古蹟」取代「淡水」，排除無關雜訊。</span>
+          </div>
+          <div class="key-figure">
+            <span class="key-figure__label">核心技巧 02</span>
+            <span class="key-figure__value">工具篩選</span>
+            <span class="key-figure__desc">依時間、語言與圖片使用權限精準過濾結果。</span>
+          </div>
+          <div class="key-figure">
+            <span class="key-figure__label">核心意識 03</span>
+            <span class="key-figure__value">查證與標註</span>
+            <span class="key-figure__desc">網路資料僅供參考，引用務必確認授權並標明出處。</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION 0: SEARCH ENGINE ANATOMY -->
+      <section class="section-block" id="sec-anatomy">
+        <div class="section-kicker">
+          <span class="step-badge">00</span>
+          <span>搜尋引擎基礎認識</span>
+        </div>
+        <h2>搜尋引擎就像「網路搜捕手」，先看懂介面五個關鍵按鈕再出發</h2>
+        <p>
+          Google 是目前全球最普遍使用的搜尋引擎，特點是畫面簡潔、沒有雜亂廣告干擾、資料量極為龐大（同時我們仍需留意瀏覽器記憶體消耗與個人資料安全設定）。正式開始搜尋前，點擊下方模擬介面中的編號按鈕，認識五個核心操作位置。
+        </p>
+
+        <div class="browser-mock" aria-label="搜尋引擎介面互動解剖圖">
+          <div class="browser-mock__bar">
+            <button type="button" class="hotspot-btn" data-hotspot="url" aria-pressed="true" onclick="selectHotspot('url', this)">
+              <span class="step-badge">1</span>
+              <span>網址輸入欄</span>
+            </button>
+            <span class="caption">google.com.tw</span>
+            <button type="button" class="hotspot-btn" data-hotspot="settings" aria-pressed="false" onclick="selectHotspot('settings', this)">
+              <span class="step-badge">5</span>
+              <span>設定選項／圖片切換</span>
+            </button>
+          </div>
+          <div class="browser-mock__canvas">
+            <div class="mock-searchbox">
+              <button type="button" class="hotspot-btn" data-hotspot="query" aria-pressed="false" onclick="selectHotspot('query', this)">
+                <span class="step-badge">2</span>
+                <span>關鍵字欄（輸入搜尋詞彙）</span>
+              </button>
+              <span class="caption">搜尋框右側含語音與相機圖示</span>
+            </div>
+            <div class="choice-row">
+              <button type="button" class="hotspot-btn" data-hotspot="search" aria-pressed="false" onclick="selectHotspot('search', this)">
+                <span class="step-badge">3</span>
+                <span>Google 搜尋鈕</span>
+              </button>
+              <button type="button" class="hotspot-btn" data-hotspot="lucky" aria-pressed="false" onclick="selectHotspot('lucky', this)">
+                <span class="step-badge">4</span>
+                <span>好手氣按鈕</span>
+              </button>
+            </div>
+          </div>
+          <div id="hotspot-detail" class="inset inset--white" role="region" aria-live="polite">
+            <p><strong>1. 網址輸入欄：</strong>當你已經知道確切的網站網址（例如公立圖書館或政府機關網址），可以直接輸入網址前往，不必經過搜尋引擎轉跳，能降低誤點釣魚廣告網站的風險。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: KEYWORD REFINEMENT -->
+      <section class="section-block" id="sec-keywords">
+        <div class="section-kicker">
+          <span class="step-badge">01</span>
+          <span>精進關鍵字檢索技巧</span>
+        </div>
+        <h2>加一個空格，讓搜尋結果從數百萬筆雜訊聚焦到你要的答案</h2>
+        <p>
+          許多讀者習慣像跟朋友說話一樣，在搜尋框輸入整串長句子；或者只打入一個寬泛的大詞，結果湧出大量不相干的商業廣告或美食遊記。掌握<strong>「單一關鍵字」</strong>與<strong>「多個關鍵字（中間空一格）」</strong>的差異，就能大幅提升搜尋命中率。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>搜尋策略</th>
+                <th>輸入範例</th>
+                <th>結果呈現特性</th>
+                <th>適用時機</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>過長關鍵句</strong></td>
+                <td>我想知道淡水有哪些歷史古蹟可以參觀</td>
+                <td>多餘虛詞干擾比對，可能漏掉正式文獻或導覽網頁</td>
+                <td>不建議直接整句輸入，應先濃縮</td>
+              </tr>
+              <tr>
+                <td><strong>單一關鍵字</strong></td>
+                <td>淡水</td>
+                <td>涵蓋地理位置、交通、美食、天氣、景點，筆數極龐大</td>
+                <td>剛開始對主題毫無頭緒、想廣泛瀏覽時</td>
+              </tr>
+              <tr>
+                <td><strong>多個關鍵字</strong></td>
+                <td>淡水 古蹟（兩詞中間空一格）</td>
+                <td>同時包含兩個詞彙，精準鎖定淡水古蹟與文化資訊</td>
+                <td>已有明確查證或學習目標時（最常用）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Module 1: Keyword Funnel Simulator -->
+        <div class="workbench" id="keyword-workbench">
+          <div class="workbench__header">
+            <h3>關鍵字聚焦實戰模擬器</h3>
+            <span class="status-tag">互動演練</span>
+          </div>
+          <p class="caption">
+            先挑選一個生活或學習情境，再比較不同關鍵字寫法的檢索範圍與模擬結果差異；你也可以在下方輸入框親自測試「空一格」的效果。
+          </p>
+
+          <div class="field-group">
+            <span class="field-label">選擇練習情境</span>
+            <div class="choice-row" id="scenario-buttons">
+              <button type="button" class="choice-btn is-active" aria-pressed="true" onclick="setKeywordScenario('tamsui', this)">情境 A：校外教學查淡水古蹟</button>
+              <button type="button" class="choice-btn" aria-pressed="false" onclick="setKeywordScenario('meds', this)">情境 B：查詢長輩居家用藥保存</button>
+              <button type="button" class="choice-btn" aria-pressed="false" onclick="setKeywordScenario('library', this)">情境 C：找免費數位電子書資源</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">快速比較三種關鍵字輸入法</span>
+            <div class="choice-row" id="strategy-buttons">
+              <button type="button" class="choice-btn" data-strategy="sentence" aria-pressed="false" onclick="applyKeywordStrategy('sentence', this)">1. 完整問句（太長）</button>
+              <button type="button" class="choice-btn" data-strategy="single" aria-pressed="false" onclick="applyKeywordStrategy('single', this)">2. 單一關鍵字（太廣）</button>
+              <button type="button" class="choice-btn is-active" data-strategy="multi" aria-pressed="true" onclick="applyKeywordStrategy('multi', this)">3. 多關鍵字空一格（精準）</button>
+            </div>
+          </div>
+
+          <div class="input-action-row">
+            <div class="field-group">
+              <label class="field-label" for="kw-input">模擬搜尋關鍵字（試著在詞與詞之間加上空格）</label>
+              <span class="field-hint" id="kw-hint">目前範例：以空格分隔兩個核心詞彙</span>
+              <input type="text" id="kw-input" class="text-input" value="淡水 古蹟" oninput="handleCustomKeyword()">
+            </div>
+            <button type="button" class="button" onclick="runKeywordSimulation()">
+              <i data-lucide="search" class="ui-icon" aria-hidden="true"></i>
+              <span>模擬檢索結果</span>
+            </button>
+          </div>
+
+          <div class="workbench__panel" aria-live="polite">
+            <div id="kw-diagnosis" class="inset">
+              <strong>檢索診斷：精準聚焦（多關鍵字組合）</strong><br>
+              同時符合「淡水」與「古蹟」兩個條件，過濾掉純美食與天氣頁面，快速帶出紅毛城、滬尾礮臺等文化資產介紹。
+            </div>
+
+            <div class="bar-chart" aria-label="三種關鍵字策略的目標相關度比較">
+              <div class="bar-item">
+                <div class="bar-item__meta">
+                  <span>過長問句（雜訊詞多、命中不穩定）</span>
+                  <span class="num-col" id="bar-label-sentence">相關度 35%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-fill--warn" id="bar-sentence" style="width: 35%;"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-item__meta">
+                  <span>單一關鍵字（結果極廣、需大量翻頁）</span>
+                  <span class="num-col" id="bar-label-single">相關度 25%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" id="bar-single" style="width: 25%;"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-item__meta">
+                  <span>多關鍵字空一格（精準命中目標）</span>
+                  <span class="num-col" id="bar-label-multi">相關度 92%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-fill--focal" id="bar-multi" style="width: 92%;"></div></div>
+              </div>
+            </div>
+
+            <div>
+              <p class="field-label">模擬搜尋結果前 3 筆預覽</p>
+              <div class="result-list" id="kw-results"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Troubleshooting 4 strategies -->
+        <h3>找不到資料怎麼辦？四個立即見效的排解策略</h3>
+        <p>當搜尋結果寥寥無幾，或是完全不是你要的內容時，可以依序檢查以下四點：</p>
+        <div class="summary-list">
+          <div class="summary-row">
+            <div class="summary-row__key">策略 1｜濃縮關鍵句</div>
+            <div class="summary-row__val">檢查是否輸入了一整段疑問句。刪掉「請問」、「有哪些」、「怎麼辦」等語助詞，只留下 2 到 3 個核心名詞或動詞短語。</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-row__key">策略 2｜替換同義詞</div>
+            <div class="summary-row__val">擴大聯想力，試著換一個說法。例如查「老年福利」沒結果，可改試「銀髮族補助」、「長照服務」或「敬老卡」。</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-row__key">策略 3｜觀察專業用語</div>
+            <div class="summary-row__val">想一想政府機關、圖書館或專業人士會用什麼詞。例如「舊書怎麼分類」可改查圖書館專業詞彙「中文圖書分類法」或「索書號」。</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-row__key">策略 4｜累積檢索經驗</div>
+            <div class="summary-row__val">從每一次看到的網頁標題與圖書館「主題詞表（CST）」中記下關鍵字彙，下次就能更快命中核心資料。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: SEARCH TOOLS & FILTERS -->
+      <section class="section-block" id="sec-tools">
+        <div class="section-kicker">
+          <span class="step-badge">02</span>
+          <span>善用搜尋工具與進階篩選</span>
+        </div>
+        <h2>別只看第一頁——用「工具」鎖定時間、地區與合法授權圖片</h2>
+        <p>
+          輸入關鍵字按下搜尋後，搜尋欄下方會出現一個<strong>「工具」</strong>按鈕。就像圖書館系統利用分類號與主題詞對館藏進行「限制與切割（Limiting / Partitioning）」一樣，搜尋引擎的工具列能幫你過濾出特定時期的最新訊息，或是篩選出允許合法再利用的圖片。
+        </p>
+
+        <div class="inset">
+          <p>
+            <strong>兩種最實用的篩選情境：</strong><br>
+            1. <strong>找最新活動或近期法規：</strong>在「全部」網頁結果點選「工具」，將時間限定為「過去 1 週」或「過去 1 個月」，並鎖定地區「台灣」與「繁體中文」，即可避開多年前的過期活動。<br>
+            2. <strong>找簡報或報告配圖：</strong>切換到「圖片」搜尋後點選「工具」，展開<strong>「使用權限」</strong>選單，選擇「創用 CC 授權」或「允許再利用」的圖片——<strong>只要清楚標示來源</strong>，就能安心放入作業或社區簡報中。
+          </p>
+        </div>
+
+        <!-- Interactive Module 2: Search Filter Workbench -->
+        <div class="workbench" id="filter-workbench">
+          <div class="workbench__header">
+            <h3>搜尋「工具」篩選條件練習台</h3>
+            <span class="status-tag">條件實作</span>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">第一步：選擇你要達成的任務目標</span>
+            <div class="choice-row">
+              <button type="button" class="choice-btn is-active" aria-pressed="true" onclick="setFilterMission('event', this)">任務 1：找本週淡水古蹟最新展覽活動</button>
+              <button type="button" class="choice-btn" aria-pressed="false" onclick="setFilterMission('image', this)">任務 2：找可合法放入社區報告的古蹟照片</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="filter-mode">搜尋類型</label>
+              <select id="filter-mode" class="select-input" onchange="evaluateFilterWorkbench()">
+                <option value="web">全部（網頁資訊）</option>
+                <option value="images">圖片（視覺資源）</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="filter-region">地區與語言</label>
+              <select id="filter-region" class="select-input" onchange="evaluateFilterWorkbench()">
+                <option value="any">不限地區與語言</option>
+                <option value="tw-zh">台灣／繁體中文網頁</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="filter-time">發佈時間</label>
+              <select id="filter-time" class="select-input" onchange="evaluateFilterWorkbench()">
+                <option value="any">時間不限</option>
+                <option value="week">過去 1 週</option>
+                <option value="year">過去 1 年</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="filter-rights">圖片使用權限</label>
+              <select id="filter-rights" class="select-input" onchange="evaluateFilterWorkbench()">
+                <option value="all">全部（未篩選版權）</option>
+                <option value="cc">創用 CC 授權（允許再利用）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="workbench__panel" aria-live="polite">
+            <div id="filter-feedback" class="inset inset--warning"></div>
+            <div id="filter-results" class="result-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: REVERSE IMAGE SEARCH -->
+      <section class="section-block" id="sec-image-search">
+        <div class="section-kicker">
+          <span class="step-badge">03</span>
+          <span>以圖搜尋（用圖找圖）</span>
+        </div>
+        <h2>只拍到照片卻不知道名稱？四個步驟讓圖片替你發問</h2>
+        <p>
+          出外踏青看見沒看過的野鳥、翻閱舊相簿發現不知名的紅磚建築，或是只拍到一張書頁想要追查書名——當你連關鍵字都寫不出來時，就可以使用搜尋引擎的<strong>「以圖找圖」</strong>功能。
+        </p>
+
+        <div class="workbench" id="reverse-workbench">
+          <div class="workbench__header">
+            <h3>「以圖找圖」四步驟互動演練</h3>
+            <span class="status-tag">操作演練</span>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">選擇一張手邊的未知照片樣本</span>
+            <div class="choice-row">
+              <button type="button" class="choice-btn is-active" aria-pressed="true" onclick="selectImageCase('fort', this)">樣本 A：紅磚拱廊古蹟</button>
+              <button type="button" class="choice-btn" aria-pressed="false" onclick="selectImageCase('bird', this)">樣本 B：濕地長嘴水鳥</button>
+              <button type="button" class="choice-btn" aria-pressed="false" onclick="selectImageCase('cip', this)">樣本 C：書背版權頁預行編目</button>
+            </div>
+          </div>
+
+          <div class="specimen-grid">
+            <div class="specimen-frame" id="specimen-preview"></div>
+
+            <div class="workbench__panel">
+              <span class="field-label">依序點擊操作步驟（1 → 4）</span>
+              <div class="choice-row" id="img-step-buttons">
+                <button type="button" class="choice-btn is-active" aria-pressed="true" onclick="setImageStep(1, this)">1. 按下「圖片」</button>
+                <button type="button" class="choice-btn" aria-pressed="false" onclick="setImageStep(2, this)">2. 點擊「相機圖示」</button>
+                <button type="button" class="choice-btn" aria-pressed="false" onclick="setImageStep(3, this)">3. 選擇檔案上傳</button>
+                <button type="button" class="choice-btn" aria-pressed="false" onclick="setImageStep(4, this)">4. 查看比對結果</button>
+              </div>
+              <div id="img-step-output" class="inset inset--white" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: CREDIBILITY & COPYRIGHT -->
+      <section class="section-block" id="sec-ethics">
+        <div class="section-kicker">
+          <span class="step-badge">04</span>
+          <span>資訊評估查證與著作權及授權標註意識</span>
+        </div>
+        <h2>網路搜尋到的資料只能當參考——學會查證真偽、避開侵權，並正確標註來源</h2>
+        <p>
+          搜尋引擎排在第一名的網頁，不代表內容百分之百正確，更不代表可以免費複製使用。完成檢索後，每一位圖書館讀者都應守住三個底線：
+        </p>
+
+        <div class="summary-list">
+          <div class="summary-row">
+            <div class="summary-row__key">底線 1｜查證資料正確性</div>
+            <div class="summary-row__val">確認文章是否有明確作者、專業機構署名與發布日期。對於健康、法規或歷史事實，建議對照政府官方網站、新聞機構，或到圖書館利用電子資料庫與館藏專書進行交叉驗證。</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-row__key">底線 2｜嚴禁侵權行為</div>
+            <div class="summary-row__val">未經著作權人授權，<strong>絕對不能隨意散布、複製、改作或販賣</strong>他人的文章、圖片與影音作品。即使在網路上公開可見，依然受《著作權法》保護。</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-row__key">底線 3｜確認授權並標註來源</div>
+            <div class="summary-row__val">引用他人資料前，務必先確認授權條款（如創用 CC 姓名標示 CC BY 或法定合理使用範圍），並在作品中清楚寫出<strong>作者／單位、標題、網站或出版來源、年份</strong>。</div>
+          </div>
+        </div>
+
+        <details class="handbook-details">
+          <summary>進階補充：圖書館如何協助你查證書目與出版真偽？</summary>
+          <p>
+            當網路文章引用某本書籍或研究報告時，你可以前往「國家圖書館全國新書資訊網」或公共圖書館館藏查詢系統，核對該書的<strong>國際標準書號（ISBN）</strong>與<strong>出版品預行編目（CIP）</strong>資料（包含正確書名、作者、出版者、出版年月與中文圖書分類號）。透過標準化的書目紀錄，能迅速揪出捏造文獻或斷章取義的假訊息。
+          </p>
+        </details>
+
+        <!-- Interactive Module 4A: Case Evaluator -->
+        <div class="workbench" id="ethics-workbench">
+          <div class="workbench__header">
+            <h3>資訊查證與著作權情境診斷站</h3>
+            <span class="status-tag" id="ethics-score-badge">進度：0 / 4 題</span>
+          </div>
+          <p class="caption">閱讀以下四個日常情境，判斷該資訊或圖片能否直接採用，並看看背後的原因解析。</p>
+
+          <div id="ethics-cases" class="checklist"></div>
+        </div>
+
+        <!-- Interactive Module 4B: Attribution Builder -->
+        <div class="workbench" id="attribution-workbench">
+          <div class="workbench__header">
+            <h3>資料來源標註產生器（練習正確引註）</h3>
+            <span class="status-tag">實作工具</span>
+          </div>
+          <p class="caption">
+            引用他人圖文或圖書館資料時，養成寫出完整來源的好習慣。可先點選下方範本自動帶入，或自行修改欄位即時產生標準標註格式。
+          </p>
+
+          <div class="choice-row">
+            <button type="button" class="choice-btn" onclick="loadCitationPreset('cc-photo')">載入範例 1：創用 CC 網路照片</button>
+            <button type="button" class="choice-btn" onclick="loadCitationPreset('gov-web')">載入範例 2：政府機關網頁</button>
+            <button type="button" class="choice-btn" onclick="loadCitationPreset('book')">載入範例 3：圖書館館藏專書</button>
+          </div>
+
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="cit-author">作者或機構名稱</label>
+              <input type="text" id="cit-author" class="text-input" value="新北市立淡水古蹟博物館" oninput="updateCitationOutput()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cit-year">發布／出版年份</label>
+              <input type="text" id="cit-year" class="text-input" value="2026" oninput="updateCitationOutput()">
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="cit-title">文章、圖片或書名</label>
+              <input type="text" id="cit-title" class="text-input" value="淡水紅毛城建築沿革導覽" oninput="updateCitationOutput()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cit-source">網站名稱或出版社／資料庫</label>
+              <input type="text" id="cit-source" class="text-input" value="新北市政府文化局官方網站" oninput="updateCitationOutput()">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="cit-license">授權方式／備註</label>
+            <select id="cit-license" class="select-input" onchange="updateCitationOutput()">
+              <option value="政府網站資料開放宣告（依規定標示出處）">政府網站資料開放宣告（依規定標示出處）</option>
+              <option value="創用 CC 姓名標示 4.0（CC BY 4.0）">創用 CC 姓名標示 4.0（CC BY 4.0）</option>
+              <option value="創用 CC 姓名標示－非商業性（CC BY-NC）">創用 CC 姓名標示－非商業性（CC BY-NC）</option>
+              <option value="合理使用（僅限個人報告／學術研討引註）">合理使用（僅限個人報告／學術研討引註）</option>
+            </select>
+          </div>
+
+          <div class="workbench__panel">
+            <span class="field-label">產出的資料來源標註文字</span>
+            <div id="citation-preview" class="inset inset--positive" aria-live="polite"></div>
+            <div class="choice-row">
+              <button type="button" class="button" onclick="copyCitationText()">
+                <i data-lucide="copy" class="ui-icon" aria-hidden="true"></i>
+                <span>複製標註文字</span>
+              </button>
+              <span id="copy-status" class="caption" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: ACTION CHECKLIST & SOURCES -->
+      <section class="section-block" id="sec-checklist">
+        <div class="section-kicker">
+          <span class="step-badge">05</span>
+          <span>自我檢核與延伸參考</span>
+        </div>
+        <h2>下次查詢資料前，用這份五步檢核表確認你的數位素養行動</h2>
+        <p>勾選已經養成的習慣（系統會自動保存你的檢核紀錄），逐步累積紮實的檢索與查證實力。</p>
+
+        <div class="workbench">
+          <div class="workbench__header">
+            <h3>圖書館讀者數位素養檢核表</h3>
+            <span class="status-tag" id="checklist-count">已完成 0 / 5 項</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="checklist-progress-bar"></div>
+          </div>
+          <div class="checklist" id="action-checklist"></div>
+          <div class="choice-row">
+            <button type="button" class="button button--secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">
+              重設學習與檢核紀錄
+            </button>
+          </div>
+        </div>
+
+        <footer class="inset">
+          <h3>本學習指南資料來源與延伸閱讀</h3>
+          <p class="caption">
+            1. 教育部增置國小圖書教師輔導與教育訓練計畫：圖書資訊利用教育教學綱要「圖2-2-1 認識圖書館提供的媒體資源與服務」、「圖2-2-2 善用基本的資訊檢索技能」（國立臺灣師範大學圖書資訊學研究所陳昭珍教授主持團隊與圖書館利用小組編製）。<br>
+            2. 圖書資訊組織與書目參考：《主題分析》（張慧銖、藍文欽、邱子恒、鄭惠珍、阮明淑、陳昭珍著，華藝，2016）、國家圖書館「編目園地」、「全國新書資訊網（ISBN／CIP 查詢）」及「技術服務小百科」。
+          </p>
+        </footer>
+      </section>
+    </main>
+
+    <!-- SIDEBAR (Quick Index & Summary Progress on Desktop) -->
+    <aside class="side-rail" aria-label="章節導覽與核心詞彙">
+      <div>
+        <h3>章節索引</h3>
+        <ul class="toc-list">
+          <li><a class="toc-link" href="#sec-anatomy"><span class="toc-num">00</span><span>搜尋引擎介面五要素</span></a></li>
+          <li><a class="toc-link" href="#sec-keywords"><span class="toc-num">01</span><span>精進關鍵字檢索技巧</span></a></li>
+          <li><a class="toc-link" href="#sec-tools"><span class="toc-num">02</span><span>善用工具與進階篩選</span></a></li>
+          <li><a class="toc-link" href="#sec-image-search"><span class="toc-num">03</span><span>以圖搜尋實作步驟</span></a></li>
+          <li><a class="toc-link" href="#sec-ethics"><span class="toc-num">04</span><span>資訊查證與著作權標註</span></a></li>
+          <li><a class="toc-link" href="#sec-checklist"><span class="toc-num">05</span><span>五步行動檢核表</span></a></li>
+        </ul>
+      </div>
+
+      <div class="inset">
+        <h3>館內快速查證對照</h3>
+        <p class="caption">
+          網路搜尋遇見不確定的出版品、古蹟或知識名詞時，歡迎善用圖書館資源交叉驗證：
+        </p>
+        <div class="summary-list">
+          <div class="summary-row">
+            <div class="summary-row__key">CIP／ISBN</div>
+            <div class="summary-row__val caption">查核書名、作者與正確出版年月</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-row__key">電子資料庫</div>
+            <div class="summary-row__val caption">取得經過同儕審查或出版審核的全文</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-row__key">數位閱讀區</div>
+            <div class="summary-row__val caption">免費使用館內電腦、平板進行檢索</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="workbench__panel">
+        <span class="field-label">目前學習完成度</span>
+        <p class="caption" id="aside-progress-text">尚未開始檢核，請點擊左側互動練習與檢核清單。</p>
+      </div>
+    </aside>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Data definitions using backtick template literals
+    const HOTSPOT_DATA = {
+      url: `<strong>1. 網址輸入欄：</strong>當你已經知道確切的網站網址（例如公立圖書館或政府機關網址），可以直接輸入網址前往，不必經過搜尋引擎轉跳，能降低誤點釣魚廣告網站的風險。`,
+      query: `<strong>2. 關鍵字欄：</strong>輸入搜尋詞彙的核心欄位。輸入多個詞彙時記得在詞與詞之間「空一格」，例如「淡水 古蹟」；右側也提供相機圖示可進行「以圖找圖」。`,
+      search: `<strong>3. Google 搜尋鈕：</strong>輸入關鍵字後按下此鈕（或直接按鍵盤 Enter），系統會列出所有符合條件的網頁清單，讓你自行比較與挑選最可靠、最符合需求的來源。`,
+      lucky: `<strong>4. 好手氣按鈕：</strong>按下後不會顯示完整結果清單，而是直接把使用者帶往搜尋結果第一名的網站。適合非常確定目標官網時使用，但若要查證比較多個來源，建議使用「Google 搜尋」。`,
+      settings: `<strong>5. 設定選項／圖片切換：</strong>首頁右上角可切換至「圖片」搜尋，或進入設定選項調整每頁顯示筆數、安全搜尋過濾與隱私權控制。`
+    };
+
+    const KEYWORD_SCENARIOS = {
+      tamsui: {
+        sentence: `我想知道社會課介紹的淡水有哪些歷史古蹟可以去參觀`,
+        single: `淡水`,
+        multi: `淡水 古蹟`,
+        sentenceResults: [
+          { domain: `travel-blog.example.com › tamsui`, title: `淡水一日遊懶人包：老街必吃阿給與夕陽咖啡廳推薦`, note: `夾雜大量美食與觀光遊記，古蹟資料分散`, type: `caution` },
+          { domain: `forum.example.com › ask`, title: `請問大家去淡水社會課校外教學都去哪裡玩？`, note: `討論串回答品質參差，缺乏嚴謹史料`, type: `caution` },
+          { domain: `tamsui-museum.ntpc.gov.tw`, title: `新北市立淡水古蹟博物館－建築沿革簡介`, note: `雖有出現但被觀光文章稀釋`, type: `match` }
+        ],
+        singleResults: [
+          { domain: `zh.wikipedia.org › 淡水區`, title: `淡水區－地理位置、人口與交通運輸總覽`, note: `資訊過於廣泛，涵蓋行政區全貌`, type: `caution` },
+          { domain: `metro.taipei › route`, title: `台北捷運淡水信義線時刻表與票價查詢`, note: `交通資訊，並非古蹟內容`, type: `caution` },
+          { domain: `foodmap.example.com › snacks`, title: `淡水老街十大排隊小吃與伴手禮清單`, note: `商業美食資訊佔據前排版面`, type: `caution` }
+        ],
+        multiResults: [
+          { domain: `tamsui-museum.ntpc.gov.tw › heritage`, title: `淡水紅毛城與前清淡水關稅務司官邸歷史導覽`, note: `官方文化機構，史料正確可信`, type: `match` },
+          { domain: `nchdb.boch.gov.tw › monument`, title: `國家文化資產網：淡水國定與市定古蹟名錄`, note: `政府文化資料庫，可查核建築年代與法規沿革`, type: `match` },
+          { domain: `library.ntpc.gov.tw › local-history`, title: `新北市立圖書館淡水地方文史數位典藏專區`, note: `圖書館館藏數位資源，適合作為報告引用來源`, type: `match` }
+        ]
+      },
+      meds: {
+        sentence: `家裡長輩吃剩的慢性病藥丸不知道應該要怎麼保存才不會壞掉`,
+        single: `藥物`,
+        multi: `居家用藥 保存方法`,
+        sentenceResults: [
+          { domain: `qa-board.example.com`, title: `請問藥丸放冰箱會不會比較好？網友經驗分享`, note: `網路個人經驗未必符合藥學規範，需小心誤導`, type: `caution` },
+          { domain: `news-clip.example.com`, title: `過期藥水倒水槽汙染河川！回收五步驟`, note: `偏重廢棄處理而非保存方法`, type: `caution` },
+          { domain: `fda.gov.tw › info`, title: `食品藥物管理署：用藥安全宣導手冊`, note: `正確來源但排序偏後`, type: `match` }
+        ],
+        singleResults: [
+          { domain: `dict.example.com`, title: `藥物定義與藥理學基本分類`, note: `過於學術與廣泛，找不到居家保存實務`, type: `caution` },
+          { domain: `job-bank.example.com`, title: `藥廠研發與藥師徵才資訊`, note: `完全偏離主題`, type: `caution` },
+          { domain: `shop.example.com`, title: `家庭常備醫藥箱收納盒商品頁`, note: `商業購物廣告頁面`, type: `caution` }
+        ],
+        multiResults: [
+          { domain: `fda.gov.tw › medication-storage`, title: `衛生福利部食藥署：居家用藥保存三大原則（避光、避熱、避濕）`, note: `衛生主管機關正式衛教資料，可直接採信`, type: `match` },
+          { domain: `taiwan-pharma.org.tw › guide`, title: `中華民國藥師公會全國聯合會：藥品開封後保存期限說明`, note: `專業公會資訊，清楚說明哪些藥品不可冷藏`, type: `match` },
+          { domain: `health-library.gov.tw`, title: `國民健康署健康九九：高齡長者用藥安全圖解手冊`, note: `提供清楚圖解與可引用出處`, type: `match` }
+        ]
+      },
+      library: {
+        sentence: `我想在網路上免費看書不知道政府圖書館有沒有提供線上電子書`,
+        single: `電子書`,
+        multi: `公共圖書館 免費電子書`,
+        sentenceResults: [
+          { domain: `ads-ebook.example.com`, title: `商業電子書城限時折扣與月租方案比較`, note: `以付費商業平台為主，未聚焦免費館藏`, type: `caution` },
+          { domain: `pirate-warn.example.com`, title: `小心！來路不明免費書檔網站藏有惡意程式與侵權風險`, note: `需防範非法盜版網站`, type: `caution` },
+          { domain: `nlpi.edu.tw`, title: `國立公共資訊圖書館電子書服務平台`, note: `正確答案但夾雜於眾多商業結果中`, type: `match` }
+        ],
+        singleResults: [
+          { domain: `ereader-store.example.com`, title: `最新電子書閱讀器規格評比與開箱文`, note: `偏重硬體設備銷售資訊`, type: `caution` },
+          { domain: `publisher.example.com`, title: `本月暢銷電子書排行榜`, note: `需付費購買的商業書目`, type: `caution` },
+          { domain: `tech-blog.example.com`, title: `EPUB 與 PDF 電子書格式差異介紹`, note: `偏技術格式說明，找不到借閱入口`, type: `caution` }
+        ],
+        multiResults: [
+          { domain: `ebook.nlpi.edu.tw`, title: `國立公共資訊圖書館「電子書服務平台」：憑全國任一公共圖書館借閱證免費借閱`, note: `合法、免費且經過館員選書編目的數位閱讀資源`, type: `match` },
+          { domain: `reading.taipei.library`, title: `臺北市立圖書館電子書與電子雜誌資源整合查詢`, note: `涵蓋期刊、報紙與兒童電子繪本`, type: `match` },
+          { domain: `isbn.ncl.edu.tw`, title: `國家圖書館臺灣華文電子書庫：公眾領域與授權經典數位館藏`, note: `珍貴文史與公開授權數位讀物`, type: `match` }
+        ]
+      }
+    };
+
+    const FILTER_DB = [
+      { mode: `web`, region: `tw-zh`, time: `week`, rights: `all`, domain: `tamsui-museum.ntpc.gov.tw › news`, title: `【本週最新】2026 淡水古蹟文化季夜間導覽報名公告（2 天前發布）`, desc: `提供最新場次時間與交通接駁，符合台灣、中文、過去 1 週篩選。` },
+      { mode: `web`, region: `tw-zh`, time: `year`, rights: `all`, domain: `culture.ntpc.gov.tw › archive`, title: `2025 淡水古蹟修復回顧展紀錄（8 個月前發布）`, desc: `去年的過期活動紀錄，若未限定「過去 1 週」容易誤以為仍在展出。` },
+      { mode: `web`, region: `any`, time: `any`, rights: `all`, domain: `travel-overseas.example.com`, title: `Tamsui Old Street & Fort Tour Review (2019)`, desc: `外文且為多年前舊文章，行程與票價資訊已過時。` },
+      { mode: `images`, region: `tw-zh`, time: `year`, rights: `cc`, domain: `commons.wikimedia.org › Tamsui`, title: `【創用 CC 授權｜CC BY-SA 4.0】淡水紅毛城南側拱廊實景照片`, desc: `明確標示「允許再利用」，放入社區或課堂報告只要標註拍攝者與授權條款即可合法使用。` },
+      { mode: `images`, region: `tw-zh`, time: `any`, rights: `cc`, domain: `data.gov.tw › culture-photos`, title: `【政府資料開放授權第 1 版】淡水砲臺與古蹟群高清攝影集`, desc: `依政府開放資料授權規範標示來源機關後，可安心用於簡報製作。` },
+      { mode: `images`, region: `tw-zh`, time: `week`, rights: `all`, domain: `commercial-photo.example.com`, title: `【版權所有｜禁止未經授權複製】商業攝影師淡水夕照作品`, desc: `未勾選使用權限篩選時會混入的商業版權圖，擅自下載放入報告有侵權風險！` }
+    ];
+
+    const IMAGE_CASES = {
+      fort: {
+        label: `紅磚拱廊古蹟照片`,
+        answer: `淡水紅毛城（國定古蹟）`,
+        detail: `透過「以圖找圖」比對磚紅色立面與半圓拱廊特徵，系統辨識出這是位於新北市淡水區的「紅毛城」，建於 17 世紀西班牙與荷蘭統治時期，現為淡水古蹟博物館核心展區。`,
+        verifyTip: `查證建議：前往「國家文化資產網」或公共圖書館地方文史專區核對建築年代。`,
+        svg: `
+          <svg class="specimen-svg" viewBox="0 0 180 140" role="img" aria-label="紅磚拱廊古蹟幾何示意圖">
+            <rect x="0" y="0" width="180" height="140" fill="var(--surface-container-low)"/>
+            <rect x="20" y="42" width="140" height="78" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="14" y="34" width="152" height="10" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M40 120 V82 A14 14 0 0 1 68 82 V120 Z" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M76 120 V82 A14 14 0 0 1 104 82 V120 Z" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M112 120 V82 A14 14 0 0 1 140 82 V120 Z" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="90" y1="12" x2="90" y2="34" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="90" y="12" width="22" height="12" fill="var(--primary)"/>
+          </svg>
+        `
+      },
+      bird: {
+        label: `濕地黑嘴白羽水鳥照片`,
+        answer: `黑面琵鷺（瀕危冬候鳥）`,
+        detail: `不知道這隻鳥的名稱時，上傳照片進行以圖搜尋，系統從扁平匙狀黑色長喙、黑色臉部與白色羽翼比對出這是每年秋冬造訪台灣西南沿海濕地的「黑面琵鷺」。`,
+        verifyTip: `查證建議：可至台灣生物多樣性資訊機構或圖書館自然生態圖鑑確認學名與棲地保育等級。`,
+        svg: `
+          <svg class="specimen-svg" viewBox="0 0 180 140" role="img" aria-label="濕地黑嘴白羽水鳥示意圖">
+            <rect x="0" y="0" width="180" height="140" fill="var(--primary-container)"/>
+            <rect x="0" y="106" width="180" height="34" fill="var(--data-3)"/>
+            <ellipse cx="86" cy="76" rx="34" ry="20" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M108 66 Q118 44 106 34 Q96 32 94 44 L94 68 Z" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="104" cy="40" r="6" fill="var(--on-surface)"/>
+            <path d="M108 40 L144 46 A4 4 0 0 1 144 52 L106 46 Z" fill="var(--on-surface)"/>
+            <line x1="80" y1="95" x2="76" y2="122" stroke="var(--on-surface)" stroke-width="3"/>
+            <line x1="94" y1="95" x2="98" y2="122" stroke="var(--on-surface)" stroke-width="3"/>
+          </svg>
+        `
+      },
+      cip: {
+        label: `書籍版權頁預行編目圖示`,
+        answer: `國家圖書館出版品預行編目（CIP）與中文圖書分類號`,
+        detail: `拍攝書名頁背面的 CIP 框格進行以圖辨識或文字擷取後，可得知上方的 3 位數或小數為「中文圖書分類號」（例如 874.599 或 494.1），下方為「ISBN 國際標準書號」與 CST／SHTB 主題詞。`,
+        verifyTip: `查證建議：拿著 ISBN 到「國家圖書館全國新書資訊網」即可查出最完整且正確的書目與主題分類。`,
+        svg: `
+          <svg class="specimen-svg" viewBox="0 0 180 140" role="img" aria-label="書籍出版品預行編目頁示意圖">
+            <rect x="0" y="0" width="180" height="140" fill="var(--surface-container-low)"/>
+            <rect x="26" y="16" width="128" height="108" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="36" y="26" width="108" height="12" fill="var(--primary)"/>
+            <line x1="36" y1="50" x2="144" y2="50" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="36" y1="64" x2="132" y2="64" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <line x1="36" y1="76" x2="116" y2="76" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <rect x="36" y="92" width="48" height="20" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+            <rect x="96" y="92" width="48" height="20" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          </svg>
+        `
+      }
+    };
+
+    const ETHICS_CASES = [
+      {
+        id: `case1`,
+        prompt: `情境 1：在通訊群組收到一篇沒有作者、也沒有引用出處的「喝檸檬水三天根治高血壓」長文，準備轉傳給親友。`,
+        correct: `danger`,
+        explain: `有誤導與錯誤風險！沒有作者與機構背書的網路健康偏方不可輕信或隨意散布，應先向衛生福利部官方網站或醫師、藥師及圖書館醫學資料庫查證。`
+      },
+      {
+        id: `case2`,
+        prompt: `情境 2：從某位攝影師的個人部落格直接右鍵下載照片（頁面註明「版權所有，請勿轉載」），打算印在社區市集的收費活動海報上。`,
+        correct: `danger`,
+        explain: `明確侵犯著作權！未經著作權人同意，絕不可擅自複製、散布或用於商業／公開宣傳。若需要免費合法配圖，應在搜尋引擎圖片工具篩選「允許再利用」並取得授權。`
+      },
+      {
+        id: `case3`,
+        prompt: `情境 3：透過圖片工具篩選「創用 CC 姓名標示 4.0（CC BY 4.0）」找到一張歷史建物照片，放入讀書會簡報中，並在圖片下方寫明拍攝者姓名、標題與授權標示。`,
+        correct: `safe`,
+        explain: `正確且值得鼓勵的數位素養實踐！依循授權條款範圍使用，並清楚標註資料來源與作者，既尊重原創者權益，也讓聽眾能追溯資訊出處。`
+      },
+      {
+        id: `case4`,
+        prompt: `情境 4：寫地方文史心得時，只參考了單一個私人網誌的說法，未核對年代與其他資料，就直接當作確定史實發表。`,
+        correct: `verify`,
+        explain: `需要進一步查證！網路搜尋到的資料「只能當參考」，至少應比對兩個以上獨立且具公信力的來源（如國家文化資產網或圖書館地方文史館藏）。`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: `chk1`, title: `精簡濃縮關鍵字，詞與詞之間記得「空一格」`, desc: `避免輸入整串長疑問句，用 2 到 3 個核心名詞精準縮限範圍。` },
+      { id: `chk2`, title: `找不到時懂得「換同義詞」與觀察「專業詞彙」`, desc: `卡關時先換位思考，或參考圖書館主題詞與分類概念重新下詞。` },
+      { id: `chk3`, title: `點選「工具」篩選地區、時間或「允許再利用」圖片`, desc: `追查近期活動限定「過去 1 週」；下載圖片先看「使用權限」。` },
+      { id: `chk4`, title: `遇到未知事物照片，善用相機圖示「以圖找圖」`, desc: `透過視覺比對找出正確名稱後，再進行延伸查證。` },
+      { id: `chk5`, title: `不輕信、不侵權，引用任何圖文必「標註資料來源」`, desc: `至少交叉比對 2 個可靠來源（如圖書館資料庫），並寫明作者、標題與出處。` }
+    ];
+
+    // App State (persisted via notebookAppApi)
+    let appState = {
+      scenario: `tamsui`,
+      strategy: `multi`,
+      filterMission: `event`,
+      imageCase: `fort`,
+      imageStep: 1,
+      ethicsAnswers: {},
+      checkedIds: []
+    };
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful no-op if unavailable
+        }
+      }
+    }
+
+    function updateProgressSummary() {
+      const checkedCount = appState.checkedIds.length;
+      const totalChecks = CHECKLIST_ITEMS.length;
+      const countEl = document.getElementById(`checklist-count`);
+      const barEl = document.getElementById(`checklist-progress-bar`);
+      const asideText = document.getElementById(`aside-progress-text`);
+
+      if (countEl) countEl.textContent = `已完成 ${checkedCount} / ${totalChecks} 項`;
+      if (barEl) barEl.style.width = `${Math.round((checkedCount / totalChecks) * 100)}%`;
+
+      const ethicsSolved = Object.keys(appState.ethicsAnswers).length;
+      if (asideText) {
+        asideText.textContent = `已完成行動檢核 ${checkedCount}/${totalChecks} 項、資訊查證診斷 ${ethicsSolved}/${ETHICS_CASES.length} 題。`;
+      }
+    }
+
+    // Section 0: Hotspot Anatomy
+    function selectHotspot(key, btnEl) {
+      const buttons = document.querySelectorAll(`.hotspot-btn`);
+      buttons.forEach(function (b) {
+        b.setAttribute(`aria-pressed`, `false`);
+      });
+      if (btnEl) btnEl.setAttribute(`aria-pressed`, `true`);
+
+      const detail = document.getElementById(`hotspot-detail`);
+      if (detail && HOTSPOT_DATA[key]) {
+        detail.innerHTML = `<p>${HOTSPOT_DATA[key]}</p>`;
+      }
+    }
+
+    // Section 1: Keyword Funnel Simulator
+    function setKeywordScenario(scenarioKey, btnEl) {
+      appState.scenario = scenarioKey;
+      const btns = document.querySelectorAll(`#scenario-buttons .choice-btn`);
+      btns.forEach(function (b) {
+        b.classList.remove(`is-active`);
+        b.setAttribute(`aria-pressed`, `false`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+        btnEl.setAttribute(`aria-pressed`, `true`);
+      }
+
+      const activeStratBtn = document.querySelector(`#strategy-buttons .choice-btn[data-strategy="${appState.strategy}"]`);
+      applyKeywordStrategy(appState.strategy, activeStratBtn);
+      saveAppState();
+    }
+
+    function applyKeywordStrategy(strategyKey, btnEl) {
+      appState.strategy = strategyKey;
+      const btns = document.querySelectorAll(`#strategy-buttons .choice-btn`);
+      btns.forEach(function (b) {
+        b.classList.remove(`is-active`);
+        b.setAttribute(`aria-pressed`, `false`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+        btnEl.setAttribute(`aria-pressed`, `true`);
+      }
+
+      const data = KEYWORD_SCENARIOS[appState.scenario];
+      const input = document.getElementById(`kw-input`);
+      if (input && data && data[strategyKey]) {
+        input.value = data[strategyKey];
+      }
+      runKeywordSimulation();
+      saveAppState();
+    }
+
+    function handleCustomKeyword() {
+      const hint = document.getElementById(`kw-hint`);
+      const input = document.getElementById(`kw-input`);
+      if (!input || !hint) return;
+      const val = input.value.trim();
+      const tokens = val.split(/\s+/).filter(Boolean);
+      if (tokens.length === 0) {
+        hint.textContent = `請輸入關鍵字進行測試`;
+      } else if (tokens.length === 1 && val.length <= 4) {
+        hint.textContent = `目前輸入 1 組詞彙，建議試著空一格再加入 1 個限定詞`;
+      } else if (val.length >= 15) {
+        hint.textContent = `字數偏長，建議刪減語助詞並濃縮為核心名詞短語`;
+      } else {
+        hint.textContent = `偵測到 ${tokens.length} 組關鍵詞（以空格區隔）`;
+      }
+    }
+
+    function runKeywordSimulation() {
+      const input = document.getElementById(`kw-input`);
+      const diag = document.getElementById(`kw-diagnosis`);
+      const resultsEl = document.getElementById(`kw-results`);
+      if (!input || !diag || !resultsEl) return;
+
+      const text = input.value.trim();
+      const tokens = text.split(/\s+/).filter(Boolean);
+      const data = KEYWORD_SCENARIOS[appState.scenario];
+      if (!data) return;
+
+      let mode = `multi`;
+      if (tokens.length <= 1 && text.length <= 6) {
+        mode = `single`;
+      } else if (text.length >= 15 || text.indexOf(`請問`) !== -1 || text.indexOf(`想知道`) !== -1 || text.indexOf(`怎麼`) !== -1) {
+        mode = `sentence`;
+      }
+
+      if (mode === `sentence`) {
+        diag.className = `inset inset--warning`;
+        diag.innerHTML = `<strong>檢索診斷：關鍵字過長變成「關鍵句」</strong><br>輸入整段生活口語會包含太多無關虛詞，建議濃縮成 2 到 3 個核心名詞短語，中間空一格。`;
+        renderResultList(resultsEl, data.sentenceResults);
+      } else if (mode === `single`) {
+        diag.className = `inset`;
+        diag.innerHTML = `<strong>檢索診斷：單一關鍵字範圍過廣</strong><br>只輸入「${escapeHtml(text || data.single)}」會湧出大量交通、商品或雜訊頁面；建議空一格加上第二個限定詞！`;
+        renderResultList(resultsEl, data.singleResults);
+      } else {
+        diag.className = `inset inset--positive`;
+        diag.innerHTML = `<strong>檢索診斷：精準聚焦（多關鍵字空格組合）</strong><br>利用「${escapeHtml(tokens.join(` ＋ `))}」交集比對，成功排除雜訊並優先浮現官方與圖書館可靠資源。`;
+        renderResultList(resultsEl, data.multiResults);
+      }
+      handleCustomKeyword();
+    }
+
+    function renderResultList(container, items) {
+      if (!container) return;
+      container.innerHTML = items.map(function (item) {
+        const cls = item.type === `match` ? `result-item result-item--match` : `result-item result-item--caution`;
+        const tag = item.type === `match`
+          ? `<span class="status-tag status-tag--positive">高相關／可靠</span>`
+          : `<span class="status-tag status-tag--warning">雜訊／需留心</span>`;
+        return `
+          <div class="${cls}">
+            <div class="result-item__domain">${escapeHtml(item.domain)}</div>
+            <div class="result-item__title">${escapeHtml(item.title)}</div>
+            <p class="caption">${tag} ${escapeHtml(item.note)}</p>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // Section 2: Search Filter Workbench
+    function setFilterMission(mission, btnEl) {
+      appState.filterMission = mission;
+      const btns = btnEl ? btnEl.parentElement.querySelectorAll(`.choice-btn`) : [];
+      btns.forEach(function (b) {
+        b.classList.remove(`is-active`);
+        b.setAttribute(`aria-pressed`, `false`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+        btnEl.setAttribute(`aria-pressed`, `true`);
+      }
+      evaluateFilterWorkbench();
+      saveAppState();
+    }
+
+    function evaluateFilterWorkbench() {
+      const modeEl = document.getElementById(`filter-mode`);
+      const regionEl = document.getElementById(`filter-region`);
+      const timeEl = document.getElementById(`filter-time`);
+      const rightsEl = document.getElementById(`filter-rights`);
+      const feedbackEl = document.getElementById(`filter-feedback`);
+      const resultsEl = document.getElementById(`filter-results`);
+      if (!modeEl || !regionEl || !timeEl || !rightsEl || !feedbackEl || !resultsEl) return;
+
+      const mode = modeEl.value;
+      const region = regionEl.value;
+      const time = timeEl.value;
+      const rights = rightsEl.value;
+
+      if (appState.filterMission === `event`) {
+        const okMode = mode === `web`;
+        const okRegion = region === `tw-zh`;
+        const okTime = time === `week`;
+        if (okMode && okRegion && okTime) {
+          feedbackEl.className = `inset inset--positive`;
+          feedbackEl.innerHTML = `<strong>篩選完全正確！</strong>你已鎖定「全部網頁 ＋ 台灣／繁體中文 ＋ 過去 1 週」，成功過濾掉去年的舊活動與外文觀光心得，精準找到本週最新展覽公告。`;
+        } else {
+          const issues = [];
+          if (!okMode) issues.push(`找活動公告建議選「全部（網頁資訊）」`);
+          if (!okRegion) issues.push(`將地區與語言設為「台灣／繁體中文」可排除外語頁面`);
+          if (!okTime) issues.push(`將時間設為「過去 1 週」才不會抓到去年過期活動`);
+          feedbackEl.className = `inset inset--warning`;
+          feedbackEl.innerHTML = `<strong>篩選還差一步：</strong>${issues.join(`；`)}。`;
+        }
+      } else {
+        const okMode = mode === `images`;
+        const okRights = rights === `cc`;
+        if (okMode && okRights) {
+          feedbackEl.className = `inset inset--positive`;
+          feedbackEl.innerHTML = `<strong>授權篩選正確！</strong>你已切換至「圖片」並開啟「創用 CC 授權（允許再利用）」，下列照片只要在報告中標註來源即可合法使用。`;
+        } else {
+          const issues = [];
+          if (!okMode) issues.push(`找配圖請先將搜尋類型切至「圖片（視覺資源）」`);
+          if (!okRights) issues.push(`務必開啟「創用 CC 授權（允許再利用）」，否則結果會混入不可任意複製的商業版權照片`);
+          feedbackEl.className = `inset inset--error`;
+          feedbackEl.innerHTML = `<strong>注意侵權風險：</strong>${issues.join(`；`)}。`;
+        }
+      }
+
+      // Filter simulated DB items
+      const filtered = FILTER_DB.filter(function (item) {
+        if (item.mode !== mode) return false;
+        if (region === `tw-zh` && item.region !== `tw-zh`) return false;
+        if (time === `week` && item.time !== `week`) return false;
+        if (time === `year` && item.time === `any`) return false;
+        if (rights === `cc` && item.rights !== `cc`) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        resultsEl.innerHTML = `<p class="caption">目前條件組合沒有完全相符的範例資料（例如「過去 1 週」剛上架的創用 CC 圖庫較少，找圖片時建議將時間放寬為「時間不限」或「過去 1 年」）。</p>`;
+      } else {
+        resultsEl.innerHTML = filtered.map(function (item) {
+          const isSafeImg = item.mode === `images` && item.rights !== `cc`;
+          const cls = isSafeImg ? `result-item result-item--caution` : `result-item result-item--match`;
+          return `
+            <div class="${cls}">
+              <div class="result-item__domain">${escapeHtml(item.domain)}</div>
+              <div class="result-item__title">${escapeHtml(item.title)}</div>
+              <p class="caption">${escapeHtml(item.desc)}</p>
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    // Section 3: Reverse Image Search Stepper
+    function selectImageCase(caseKey, btnEl) {
+      appState.imageCase = caseKey;
+      const btns = btnEl ? btnEl.parentElement.querySelectorAll(`.choice-btn`) : [];
+      btns.forEach(function (b) {
+        b.classList.remove(`is-active`);
+        b.setAttribute(`aria-pressed`, `false`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+        btnEl.setAttribute(`aria-pressed`, `true`);
+      }
+      renderImageWorkbench();
+      saveAppState();
+    }
+
+    function setImageStep(stepNum, btnEl) {
+      appState.imageStep = stepNum;
+      const btns = document.querySelectorAll(`#img-step-buttons .choice-btn`);
+      btns.forEach(function (b) {
+        b.classList.remove(`is-active`);
+        b.setAttribute(`aria-pressed`, `false`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+        btnEl.setAttribute(`aria-pressed`, `true`);
+      }
+      renderImageWorkbench();
+      saveAppState();
+    }
+
+    function renderImageWorkbench() {
+      const specimen = IMAGE_CASES[appState.imageCase];
+      const previewEl = document.getElementById(`specimen-preview`);
+      const outputEl = document.getElementById(`img-step-output`);
+      if (!specimen || !previewEl || !outputEl) return;
+
+      previewEl.innerHTML = `
+        ${specimen.svg}
+        <span class="caption"><strong>手邊照片：</strong>${escapeHtml(specimen.label)}</span>
+      `;
+
+      const step = appState.imageStep;
+      if (step === 1) {
+        outputEl.className = `inset inset--white`;
+        outputEl.innerHTML = `<p><strong>步驟 1｜切換至「圖片」搜尋：</strong>打開搜尋引擎首頁，點選右上角的「圖片」文字連結，進入圖片搜尋專用介面。</p>`;
+      } else if (step === 2) {
+        outputEl.className = `inset inset--white`;
+        outputEl.innerHTML = `<p><strong>步驟 2｜按下搜尋欄中的「相機圖示」：</strong>在搜尋輸入欄右側可以看到一個相機圖示（依圖搜尋），點擊它開啟以圖找圖面板。</p>`;
+      } else if (step === 3) {
+        outputEl.className = `inset inset--white`;
+        outputEl.innerHTML = `<p><strong>步驟 3｜選擇檔案並上傳圖片：</strong>點選「上傳圖片」→「選擇檔案」，從電腦或手機相簿挑出這張「${escapeHtml(specimen.label)}」讓系統分析影像特徵。</p>`;
+      } else {
+        outputEl.className = `inset inset--positive`;
+        outputEl.innerHTML = `
+          <p><strong>步驟 4｜比對結果出爐：${escapeHtml(specimen.answer)}</strong></p>
+          <p>${escapeHtml(specimen.detail)}</p>
+          <p class="caption">${escapeHtml(specimen.verifyTip)}</p>
+        `;
+      }
+    }
+
+    // Section 4A: Ethics & Credibility Cases
+    function renderEthicsCases() {
+      const container = document.getElementById(`ethics-cases`);
+      if (!container) return;
+
+      container.innerHTML = ETHICS_CASES.map(function (c) {
+        const chosen = appState.ethicsAnswers[c.id];
+        let feedbackHtml = ``;
+        if (chosen) {
+          const isCorrect = chosen === c.correct;
+          const fbCls = isCorrect ? `inset inset--positive` : `inset inset--error`;
+          const verdict = isCorrect ? `判斷正確：` : `再想一想：`;
+          feedbackHtml = `<div class="${fbCls}"><strong>${verdict}</strong>${escapeHtml(c.explain)}</div>`;
+        }
+
+        const opts = [
+          { val: `safe`, label: `可安心採用（須標註來源）` },
+          { val: `verify`, label: `需進一步查證` },
+          { val: `danger`, label: `有侵權／誤導風險，不可使用` }
+        ];
+
+        const btnHtml = opts.map(function (opt) {
+          const active = chosen === opt.val ? `true` : `false`;
+          const cls = chosen === opt.val ? `choice-btn is-active` : `choice-btn`;
+          return `<button type="button" class="${cls}" aria-pressed="${active}" onclick="answerEthicsCase('${c.id}', '${opt.val}')">${opt.label}</button>`;
+        }).join(``);
+
+        return `
+          <div class="workbench__panel">
+            <p><strong>${escapeHtml(c.prompt)}</strong></p>
+            <div class="choice-row">${btnHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+
+      const solved = Object.keys(appState.ethicsAnswers).length;
+      const badge = document.getElementById(`ethics-score-badge`);
+      if (badge) badge.textContent = `進度：${solved} / ${ETHICS_CASES.length} 題`;
+    }
+
+    function answerEthicsCase(caseId, choiceVal) {
+      appState.ethicsAnswers[caseId] = choiceVal;
+      renderEthicsCases();
+      updateProgressSummary();
+      saveAppState();
+    }
+
+    // Section 4B: Attribution Builder
+    function loadCitationPreset(preset) {
+      const authorEl = document.getElementById(`cit-author`);
+      const yearEl = document.getElementById(`cit-year`);
+      const titleEl = document.getElementById(`cit-title`);
+      const sourceEl = document.getElementById(`cit-source`);
+      const licenseEl = document.getElementById(`cit-license`);
+      if (!authorEl || !yearEl || !titleEl || !sourceEl || !licenseEl) return;
+
+      if (preset === `cc-photo`) {
+        authorEl.value = `王小明（攝影者）`;
+        yearEl.value = `2025`;
+        titleEl.value = `淡水紅毛城午後拱廊（攝影作品）`;
+        sourceEl.value = `Wikimedia Commons 共享媒體庫`;
+        licenseEl.value = `創用 CC 姓名標示 4.0（CC BY 4.0）`;
+      } else if (preset === `gov-web`) {
+        authorEl.value = `新北市立淡水古蹟博物館`;
+        yearEl.value = `2026`;
+        titleEl.value = `淡水紅毛城建築沿革導覽`;
+        sourceEl.value = `新北市政府文化局官方網站`;
+        licenseEl.value = `政府網站資料開放宣告（依規定標示出處）`;
+      } else if (preset === `book`) {
+        authorEl.value = `張慧銖、藍文欽、邱子恒、鄭惠珍、阮明淑、陳昭珍`;
+        yearEl.value = `2016`;
+        titleEl.value = `主題分析`;
+        sourceEl.value = `華藝數位出版（圖書館館藏專書）`;
+        licenseEl.value = `合理使用（僅限個人報告／學術研討引註）`;
+      }
+      updateCitationOutput();
+    }
+
+    function updateCitationOutput() {
+      const author = (document.getElementById(`cit-author`)?.value || ``).trim() || `（未填寫作者）`;
+      const year = (document.getElementById(`cit-year`)?.value || ``).trim() || `出版年不詳`;
+      const title = (document.getElementById(`cit-title`)?.value || ``).trim() || `（未填寫標題）`;
+      const source = (document.getElementById(`cit-source`)?.value || ``).trim() || `（未填寫來源）`;
+      const license = document.getElementById(`cit-license`)?.value || ``;
+
+      const preview = document.getElementById(`citation-preview`);
+      if (preview) {
+        preview.textContent = `${author}（${year}）。《${title}》。取自：${source}。授權狀態：${license}。`;
+      }
+    }
+
+    function copyCitationText() {
+      const preview = document.getElementById(`citation-preview`);
+      const status = document.getElementById(`copy-status`);
+      if (!preview || !status) return;
+      const text = preview.textContent || ``;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          status.textContent = `已複製標註文字，可直接貼上至報告或簡報備註欄。`;
+        }).catch(function () {
+          status.textContent = `請手動反白上方標註文字後按 Ctrl+C（或 Cmd+C）複製。`;
+        });
+      } else {
+        status.textContent = `請手動反白上方標註文字後按 Ctrl+C（或 Cmd+C）複製。`;
+      }
+    }
+
+    // Section 5: Action Checklist
+    function renderActionChecklist() {
+      const container = document.getElementById(`action-checklist`);
+      if (!container) return;
+
+      container.innerHTML = CHECKLIST_ITEMS.map(function (item) {
+        const isChecked = appState.checkedIds.indexOf(item.id) !== -1;
+        const cls = isChecked ? `check-item is-checked` : `check-item`;
+        const checkedAttr = isChecked ? `checked` : ``;
+        return `
+          <label class="${cls}" for="${item.id}">
+            <input type="checkbox" id="${item.id}" ${checkedAttr} onchange="toggleChecklistItem('${item.id}', this.checked)">
+            <div>
+              <div><strong>${escapeHtml(item.title)}</strong></div>
+              <div class="caption">${escapeHtml(item.desc)}</div>
+            </div>
+          </label>
+        `;
+      }).join(``);
+      updateProgressSummary();
+    }
+
+    function toggleChecklistItem(itemId, checked) {
+      const idx = appState.checkedIds.indexOf(itemId);
+      if (checked && idx === -1) {
+        appState.checkedIds.push(itemId);
+      } else if (!checked && idx !== -1) {
+        appState.checkedIds.splice(idx, 1);
+      }
+      renderActionChecklist();
+      saveAppState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認重設所有紀錄`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設學習與檢核紀錄`;
+      appState = {
+        scenario: `tamsui`,
+        strategy: `multi`,
+        filterMission: `event`,
+        imageCase: `fort`,
+        imageStep: 1,
+        ethicsAnswers: {},
+        checkedIds: []
+      };
+      saveAppState();
+      syncAllUI();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function syncAllUI() {
+      // Sync scenario & strategy UI
+      const scenBtn = document.querySelector(`#scenario-buttons .choice-btn`);
+      const scenBtns = document.querySelectorAll(`#scenario-buttons .choice-btn`);
+      const scenMap = { tamsui: 0, meds: 1, library: 2 };
+      scenBtns.forEach(function (b, idx) {
+        const active = idx === (scenMap[appState.scenario] ?? 0);
+        b.classList.toggle(`is-active`, active);
+        b.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      const stratBtn = document.querySelector(`#strategy-buttons .choice-btn[data-strategy="${appState.strategy}"]`);
+      applyKeywordStrategy(appState.strategy, stratBtn);
+
+      // Sync filter mission
+      const filterBtns = document.querySelectorAll(`#filter-workbench .choice-btn`);
+      filterBtns.forEach(function (b, idx) {
+        const active = (appState.filterMission === `event` && idx === 0) || (appState.filterMission === `image` && idx === 1);
+        b.classList.toggle(`is-active`, active);
+        b.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+      evaluateFilterWorkbench();
+
+      // Sync image search workbench
+      const imgCaseBtns = document.querySelectorAll(`#reverse-workbench > .field-group .choice-btn`);
+      const imgCaseMap = { fort: 0, bird: 1, cip: 2 };
+      imgCaseBtns.forEach(function (b, idx) {
+        const active = idx === (imgCaseMap[appState.imageCase] ?? 0);
+        b.classList.toggle(`is-active`, active);
+        b.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+      const imgStepBtns = document.querySelectorAll(`#img-step-buttons .choice-btn`);
+      imgStepBtns.forEach(function (b, idx) {
+        const active = idx + 1 === appState.imageStep;
+        b.classList.toggle(`is-active`, active);
+        b.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+      renderImageWorkbench();
+
+      renderEthicsCases();
+      updateCitationOutput();
+      renderActionChecklist();
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              scenario: saved.scenario || `tamsui`,
+              strategy: saved.strategy || `multi`,
+              filterMission: saved.filterMission || `event`,
+              imageCase: saved.imageCase || `fort`,
+              imageStep: Number(saved.imageStep) || 1,
+              ethicsAnswers: saved.ethicsAnswers && typeof saved.ethicsAnswers === 'object' ? saved.ethicsAnswers : {},
+              checkedIds: Array.isArray(saved.checkedIds) ? saved.checkedIds : []
+            };
+          }
+        } catch (e) {
+          // Use default state
+        }
+      }
+
+      syncAllUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
